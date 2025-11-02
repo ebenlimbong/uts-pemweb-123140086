@@ -43,3 +43,52 @@ export const getCoverUrl = (book, size = "M") => {
 
   return null
 }
+
+export const getBookDetails = async (workKey) => {
+  try {
+    const cleanKey = workKey.startsWith('/works/') 
+      ? workKey.replace('/works/', '') 
+      : workKey.replace('works/', '')
+    
+    const response = await fetch(`${BASE_URL}/works/${cleanKey}.json`)
+    if (!response.ok) throw new Error("Failed to fetch book details")
+
+    const data = await response.json()
+    
+    const description = typeof data.description === 'string' 
+      ? data.description 
+      : data.description?.value || 'No description available'
+    
+    return {
+      title: data.title || 'Unknown Title',
+      description: description,
+      subjects: data.subjects || [],
+      authors: data.authors || [],
+      first_publish_date: data.first_publish_date,
+      covers: data.covers || [],
+      key: data.key
+    }
+  } catch (error) {
+    console.error("Details error:", error)
+    throw error
+  }
+}
+
+export const getAuthorDetails = async (authorKey) => {
+  try {
+    const cleanKey = authorKey.replace('/authors/', '')
+    const response = await fetch(`${BASE_URL}/authors/${cleanKey}.json`)
+    if (!response.ok) return null
+
+    const data = await response.json()
+    return {
+      name: data.name,
+      bio: typeof data.bio === 'string' ? data.bio : data.bio?.value,
+      birth_date: data.birth_date,
+      photos: data.photos || []
+    }
+  } catch (error) {
+    console.error("Author details error:", error)
+    return null
+  }
+}
