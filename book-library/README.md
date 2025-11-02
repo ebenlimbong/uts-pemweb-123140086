@@ -1,16 +1,135 @@
-# React + Vite
+# LIBBONG (Library Limbong)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### Nama: Ebentua Philippus Limbong
+### NIM: 123140086
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Deskripsi Proyek
 
-## React Compiler
+**Library Limbong** merupakan website yang saya buat menggunakan **React** dan **CSS** untuk menampilkan daftar buku dari **OpenLibrary API**.  
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Melalui website ini memungkinkan pengguna untuk:
+- Mencari buku berdasarkan judul, kategori, atau penulis
+- Melihat detail buku seperti cover, author, dan informasi tambahan
+- Menyimpan buku ke daftar bacaan di My Reading List
 
-## Expanding the ESLint configuration
+Proyek ini merupakan implementasi dari tugas mata kuliah **Pemrograman Web (PemWeb)** dengan fokus pada penggunaan **React, CSS, dan API publik**.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## Teknologi yang Digunakan
+
+- **React (Vite Template)**
+- **CSS Vanilla**
+- **OpenLibrary API** – [https://openlibrary.org/developers/api](https://openlibrary.org/developers/api)
+- **Vercel** – untuk deployment
+
+---
+
+## Cara Instalasi & Menjalankan Proyek
+
+### Langkah 1 - Clone Repository
+
+Clone repository ini ke komputer Anda menggunakan perintah:
+
+```bash
+git clone https://github.com/ebenlimbong/uts-pemweb-123140086.git
+```
+
+### Langkah 2 - Masuk ke Folder Project
+
+Setelah proses cloning selesai, masuk ke folder project menggunakan perintah berikut:
+
+```bash
+cd book-library
+```
+
+### Langkah 3 - Instalasi Dependency
+
+Install semua dependency yang diperlukan dengan menjalankan:
+
+```bash
+npm install
+```
+
+### Langkah 4 - Menjalankan Proyek di Localhost
+
+Setelah instalasi selesai, jalankan server pengembangan lokal dengan perintah:
+
+```bash
+npm run dev
+```
+
+Perintah ini akan memulai server menggunakan Vite dan menampilkan alamat lokal tempat website dapat diakses. Biasanya akan muncul seperti berikut:
+
+```
+http://localhost:5173
+```
+
+Buka browser dan akses URL tersebut untuk melihat aplikasi berjalan.
+
+---
+
+## Link Deployment
+
+Website ini telah di-deploy menggunakan Vercel, dapat diakses melalui tautan berikut:
+
+**[https://uts-pemweb-123140086.vercel.app/](https://uts-pemweb-123140086.vercel.app/)**
+
+---
+
+## Fitur Utama
+
+### 1. Search & Filter Functionality
+- Pencarian buku berdasarkan judul
+- Pencarian buku berdasarkan penulis
+- Filter berdasarkan kategori (Fiction, Science, History, dll)
+- Filter berdasarkan tahun
+
+### 2. My Library Management
+- Menambah buku ke library pribadi
+- Menghapus buku dari library
+- Data tersimpan secara menggunakan localStorage
+- Counter jumlah buku di library
+
+### 3. Book Detail dengan Description & Subject
+- Modal popup untuk detail buku
+- Menampilkan description lengkap dari API
+- Menampilkan subjects/categories
+- Memiliki Cover Image
+- Informasi lengkap (author, publish year, deksripsi, dll)
+
+
+---
+
+## Screenshot Aplikasi
+
+### Dashboard - Book Search
+![alt text](image.png)
+
+### Search Results
+![alt text](image-1.png)
+
+### Book Detail Modal
+![alt text](image-2.png)
+
+### My Library
+![alt text](image-3.png)
+
+### Category Filter
+![alt text](image-4.png)
+
+### Mobile Responsive
+![alt text](image-5.png)
+
+---
+
+
+
+## Contact
+
+**Ebentua Philippus Limbong**
+- GitHub: [@ebenlimbong](https://github.com/ebenlimbong)
+- Email: ebentua.limbong04@gmail.com
+
