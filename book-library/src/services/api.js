@@ -44,6 +44,12 @@ export const getCoverUrl = (book, size = "M") => {
   return null
 }
 
+export const getCoverFromWorkId = (coverId, size = "L") => {
+  if (!coverId) return null
+  return `https://covers.openlibrary.org/b/id/${coverId}-${size}.jpg`
+}
+
+// Book Detail 
 export const getBookDetails = async (workKey) => {
   try {
     const cleanKey = workKey.startsWith('/works/') 
@@ -74,6 +80,7 @@ export const getBookDetails = async (workKey) => {
   }
 }
 
+// Pencarian berdasarkan author
 export const getAuthorDetails = async (authorKey) => {
   try {
     const cleanKey = authorKey.replace('/authors/', '')
@@ -90,5 +97,58 @@ export const getAuthorDetails = async (authorKey) => {
   } catch (error) {
     console.error("Author details error:", error)
     return null
+  }
+}
+
+export const getBooksBySubject = async (subject) => {
+  try {
+    const response = await fetch(`${BASE_URL}/subjects/${subject.toLowerCase()}.json?limit=20`)
+    if (!response.ok) throw new Error("Failed to fetch books by subject")
+
+    const data = await response.json()
+
+    const transformedWorks = (data.works || []).map((work) => ({
+      key: work.key,
+      title: work.title,
+      author_name: work.authors ? work.authors.map((a) => a.name) : ["Unknown Author"],
+      first_publish_year: work.first_publish_year,
+      cover_i: work.cover_id,
+      isbn: null,
+    }))
+
+    return transformedWorks
+  } catch (error) {
+    console.error("Subject error:", error)
+    throw error
+  }
+}
+
+
+export const getDefaultBooks = async () => {
+  try {
+    const subjects = ["fiction", "science", "history"]
+    const allBooks = []
+
+    for (const subject of subjects) {
+      const response = await fetch(`https://openlibrary.org/subjects/${subject}.json?limit=5`)
+      if (response.ok) {
+        const data = await response.json()
+        const works = (data.works || []).map((work) => ({
+          author_name: work.authors ? work.authors.map((a) => a.name) : ["Unknown Author"],
+          key: work.key,
+          title: work.title,
+          first_publish_year: work.first_publish_year,
+          cover_i: work.cover_id,
+          isbn: null,
+        }))
+        allBooks.push(...works)
+      }
+    }
+
+
+    return allBooks.sort(() => Math.random() - 0.5).slice(0, 8)
+  } catch (error) {
+    console.error("Failed to get default books:", error)
+    return []
   }
 }
