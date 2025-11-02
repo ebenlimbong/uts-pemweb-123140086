@@ -12,7 +12,18 @@ import "../styles/Home.css"
 
 export default function Home() {
   const [books, setBooks] = useState([])
-  const [myLibrary, setMyLibrary] = useState([])
+  const [myLibrary, setMyLibrary] = useState(() => {
+    const savedLibrary = localStorage.getItem("myLibrary")
+    if (savedLibrary) {
+      try {
+        return JSON.parse(savedLibrary)
+      } catch (e) {
+        console.error("Failed to parse myLibrary:", e)
+        return []
+      }
+    }
+    return []
+  })
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   const [activeTab, setActiveTab] = useState("dashboard")
@@ -21,6 +32,7 @@ export default function Home() {
   
   const [selectedBook, setSelectedBook] = useState(null)
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const [isInitialized, setIsInitialized] = useState(false)
 
   useEffect(() => {
     const loadDefaultBooks = async () => {
@@ -32,23 +44,15 @@ export default function Home() {
       }
     }
     loadDefaultBooks()
+    setIsInitialized(true)
   }, [])
 
+  // save ke local storage 
   useEffect(() => {
-    const savedLibrary = localStorage.getItem("myLibrary")
-    if (savedLibrary) {
-      try {
-        setMyLibrary(JSON.parse(savedLibrary))
-      } catch (e) {
-        console.error("Failed to parse myLibrary:", e)
-      }
+    if (isInitialized) {
+      localStorage.setItem("myLibrary", JSON.stringify(myLibrary))
     }
-  }, [])
-
-//   save ke local storage 
-  useEffect(() => {
-    localStorage.setItem("myLibrary", JSON.stringify(myLibrary))
-  }, [myLibrary])
+  }, [myLibrary, isInitialized])
 
   useEffect(() => {
     if (activeTab !== "dashboard" && activeTab !== "category") {
@@ -136,7 +140,7 @@ export default function Home() {
     setSelectedBook(null)
   }
 
-//   Cek jika buku sudah di library
+  // Cek jika buku sudah di library
   const isBookInLibrary = (book) => {
     return myLibrary.some((item) => item.key === book.key)
   }
@@ -151,8 +155,8 @@ export default function Home() {
           <div className="dashboard-section">
             <div className="dashboard-header">
               <div className="header-content">
-                <h1>📚 Discover Books</h1>
-                <p className="subtitle">Find your next favorite read</p>
+                <h1>Discover Book</h1>
+                <p className="subtitle">Cari buku yang ingin anda baca</p>
               </div>
             </div>
 
@@ -163,7 +167,7 @@ export default function Home() {
 
             {error && (
               <div className="error-message">
-                <span className="error-icon">⚠️</span>
+                <span className="error-icon"></span>
                 {error}
               </div>
             )}
@@ -174,7 +178,6 @@ export default function Home() {
                 <p>Loading books...</p>
               </div>
             )}
-
 
             {/* hasil dari search result */}
             {books.length > 0 && !loading && (
@@ -229,7 +232,7 @@ export default function Home() {
           <div className="tab-content">
             <div className="tab-header">
               <h1>My Library</h1>
-              <p className="subtitle">Books you want to read</p>
+              <p className="subtitle">Buku yang ingin anda baca</p>
             </div>
             <ReadingList 
               books={myLibrary} 
@@ -243,8 +246,8 @@ export default function Home() {
         {activeTab === "category" && (
           <div className="tab-content">
             <div className="tab-header">
-              <h1>🏷️ Browse by Category</h1>
-              <p className="subtitle">Explore books by subject</p>
+              <h1>Cari Kategori</h1>
+              <p className="subtitle">Cari buku berdasarkan subject</p>
             </div>
             
             <FilterCategory onFilter={handleFilter} isLoading={loading} />
@@ -278,7 +281,7 @@ export default function Home() {
 
             {books.length === 0 && !loading && currentCategory && (
               <div className="no-results">
-                <div className="no-results-icon">📚</div>
+                <div className="no-results-icon"></div>
                 <h3>No books found in this category</h3>
                 <p>Try selecting a different category</p>
               </div>
@@ -288,7 +291,6 @@ export default function Home() {
       </main>
 
       {/* Menampilkan modal  */}
-
       <BookDetailModal
         book={selectedBook}
         isOpen={isModalOpen}
