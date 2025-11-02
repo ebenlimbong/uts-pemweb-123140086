@@ -14,8 +14,6 @@ Melalui website ini memungkinkan pengguna untuk:
 - Melihat detail buku seperti cover, author, dan informasi tambahan
 - Menyimpan buku ke daftar bacaan di My Reading List
 
-Proyek ini merupakan implementasi dari tugas mata kuliah **Pemrograman Web (PemWeb)** dengan fokus pada penggunaan **React, CSS, dan API publik**.
-
 ---
 
 ## Teknologi yang Digunakan
@@ -31,7 +29,7 @@ Proyek ini merupakan implementasi dari tugas mata kuliah **Pemrograman Web (PemW
 
 ### Langkah 1 - Clone Repository
 
-Clone repository ini ke komputer Anda menggunakan perintah:
+Clone repository ini menggunakan perintah:
 
 ```bash
 git clone https://github.com/ebenlimbong/uts-pemweb-123140086.git
@@ -55,19 +53,19 @@ npm install
 
 ### Langkah 4 - Menjalankan Proyek di Localhost
 
-Setelah instalasi selesai, jalankan server pengembangan lokal dengan perintah:
+Setelah instalasi selesai, jalankan aplikasi dengan perintah:
 
 ```bash
 npm run dev
 ```
 
-Perintah ini akan memulai server menggunakan Vite dan menampilkan alamat lokal tempat website dapat diakses. Biasanya akan muncul seperti berikut:
+Perintah ini akan memulai server menggunakan Vite dan menampilkan alamat lokal tempat website dapat diakses. Url nya akan muncl seperti berikut:
 
 ```
 http://localhost:5173
 ```
 
-Buka browser dan akses URL tersebut untuk melihat aplikasi berjalan.
+Buka browser dan akses URL tersebut.
 
 ---
 
@@ -106,30 +104,31 @@ Website ini telah di-deploy menggunakan Vercel, dapat diakses melalui tautan ber
 ## Screenshot Aplikasi
 
 ### Dashboard - Book Search
-![alt text](image.png)
+<img width="1919" height="1079" alt="Screenshot_2025-11-02_13-46-39" src="https://github.com/user-attachments/assets/befc45f1-a401-43ed-b12e-d3f082027a4b" />
 
 ### Search Results
-![alt text](image-1.png)
+<img width="1919" height="1079" alt="Screenshot_2025-11-02_13-48-32" src="https://github.com/user-attachments/assets/40304e3d-4228-4371-b6db-13e3a859ea8c" />
 
 ### Book Detail Modal
-![alt text](image-2.png)
+<img width="1919" height="1079" alt="Screenshot_2025-11-02_13-49-15" src="https://github.com/user-attachments/assets/866c4570-7aa8-440d-ba84-c36da54d27f6" />
 
 ### My Library
-![alt text](image-3.png)
+<img width="1919" height="1079" alt="Screenshot_2025-11-02_13-50-31" src="https://github.com/user-attachments/assets/e1c93346-c177-4cc1-83f9-dec332435863" />
 
 ### Category Filter
-![alt text](image-4.png)
+<img width="1919" height="1079" alt="Screenshot_2025-11-02_13-51-04" src="https://github.com/user-attachments/assets/c7374c1c-f0d9-4f77-8599-45d18ac2da11" />
+
 
 ### Mobile Responsive
-![alt text](image-5.png)
+<img width="455" height="903" alt="Screenshot_2025-11-02_13-51-59" src="https://github.com/user-attachments/assets/3c60b291-42e5-4b50-9258-84a6696fa1c4" />
+
 
 ---
-
-
 
 ## Contact
 
 **Ebentua Philippus Limbong**
+
 - GitHub: [@ebenlimbong](https://github.com/ebenlimbong)
 - Email: ebentua.limbong04@gmail.com
 
