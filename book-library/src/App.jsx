@@ -1,34 +1,49 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+"use client"
+
+import { useState, useEffect } from "react"
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom"
+import Home from "./pages/Home"
+import DetailPage from "./pages/DetailPage"
+import "./App.css"
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [readingList, setReadingList] = useState([])
+
+  useEffect(() => {
+    const saved = localStorage.getItem("readingList")
+    if (saved) {
+      setReadingList(JSON.parse(saved))
+    }
+  }, [])
+
+  const handleAddToReadingList = (book) => {
+    const exists = readingList.some((item) => item.key === book.key)
+
+    if (exists) {
+      setReadingList(readingList.filter((item) => item.key !== book.key))
+    } else {
+      setReadingList([...readingList, book])
+    }
+  }
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <Router>
+      <div className="app">
+        <main className="app-main">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route
+              path="/book/:bookId"
+              element={<DetailPage onAddToReadingList={handleAddToReadingList} readingList={readingList} />}
+            />
+          </Routes>
+        </main>
+
+        <footer className="app-footer">
+          <p>&copy; Ebentua Philippus Limbong | Pemrograman WEB</p>
+        </footer>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    </Router>
   )
 }
 
